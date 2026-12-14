@@ -3,7 +3,7 @@
 import { Truck } from "lucide-react"
 
 export function ShippingTicker() {
-  const messages = ["FREE SHIPPING ON ORDERS OVER $200", "30-DAY RETURNS", "AUTHENTIC ITALIAN CRAFTSMANSHIP"]
+  const messages = ["FREE SHIPPING ON ORDERS OVER ₹20,000", "30-DAY RETURNS", "AUTHENTIC ITALIAN CRAFTSMANSHIP"]
 
   return (
     <div className="sticky top-0 z-50 bg-foreground text-background py-1.5 overflow-hidden">

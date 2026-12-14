@@ -4,7 +4,7 @@ import Link from "next/link"
 import { ShoppingBag, User, Menu } from "lucide-react"
 import { useCart } from "./cart-provider"
 import { Button } from "./ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet"
 import { useState } from "react"
 
 export function Header() {
@@ -16,13 +16,16 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         {/* Logo */}
         <Link href="/" className="font-serif text-2xl font-semibold tracking-tight">
-          THUDARUM
+          NOIR
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          <Link href="/shop" className="text-sm font-medium hover:text-muted-foreground transition-colors">
-            Shop
+          <Link href="/shop?gender=Women" className="text-sm font-medium hover:text-muted-foreground transition-colors">
+            Women
+          </Link>
+          <Link href="/shop?gender=Men" className="text-sm font-medium hover:text-muted-foreground transition-colors">
+            Men
           </Link>
           <Link href="/collections" className="text-sm font-medium hover:text-muted-foreground transition-colors">
             Collections
@@ -63,17 +66,13 @@ export function Header() {
               side="right"
               className="w-[85vw] sm:w-[350px] px-6 [&>button]:border-0 [&>button]:shadow-none [&>button]:ring-0 [&>button]:top-8"
             >
+              <SheetTitle className="sr-only">NOIR navigation</SheetTitle>
               <div className="flex flex-col gap-8 pt-8">
-                <div className="font-serif text-2xl font-semibold tracking-tight">THUDARUM</div>
+                <div className="font-serif text-2xl font-semibold tracking-tight">NOIR</div>
 
                 <nav className="flex flex-col gap-0">
-                  <Link
-                    href="/shop"
-                    onClick={() => setOpen(false)}
-                    className="text-lg font-medium py-5 px-4 border-b border-border hover:bg-accent transition-colors"
-                  >
-                    Shop
-                  </Link>
+                  <Link href="/shop?gender=Women" onClick={() => setOpen(false)} className="text-lg font-medium py-5 px-4 border-b border-border hover:bg-accent transition-colors">Women</Link>
+                  <Link href="/shop?gender=Men" onClick={() => setOpen(false)} className="text-lg font-medium py-5 px-4 border-b border-border hover:bg-accent transition-colors">Men</Link>
                   <Link
                     href="/collections"
                     onClick={() => setOpen(false)}

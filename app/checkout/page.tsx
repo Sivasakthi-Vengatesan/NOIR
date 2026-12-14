@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
+import { formatINR } from "@/lib/currency"
 
 export default function CheckoutPage() {
   const { items, total } = useCart()
@@ -34,7 +35,7 @@ export default function CheckoutPage() {
     )
   }
 
-  const shipping = total >= 200 ? 0 : 15
+  const shipping = total >= 20000 ? 0 : 1500
   const tax = total * 0.08
   const orderTotal = total + shipping + tax
 
@@ -73,7 +74,7 @@ export default function CheckoutPage() {
                       <h3 className="text-sm font-medium mb-1 truncate">{item.name}</h3>
                       <p className="text-xs text-muted-foreground">Size: {item.size}</p>
                       <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
-                      <p className="text-sm font-medium mt-1">${(item.price * item.quantity).toFixed(2)}</p>
+                      <p className="text-sm font-medium mt-1">{formatINR(item.price * item.quantity)}</p>
                     </div>
                   </div>
                 ))}
@@ -83,22 +84,22 @@ export default function CheckoutPage() {
               <div className="border-t border-border pt-3 sm:pt-4 space-y-2 sm:space-y-3 mb-4 sm:mb-6">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Subtotal</span>
-                  <span className="font-medium">${total.toFixed(2)}</span>
+                  <span className="font-medium">{formatINR(total)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Shipping</span>
-                  <span className="font-medium">{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+                  <span className="font-medium">{shipping === 0 ? "Free" : formatINR(shipping)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Tax</span>
-                  <span className="font-medium">${tax.toFixed(2)}</span>
+                  <span className="font-medium">{formatINR(tax)}</span>
                 </div>
               </div>
 
               <div className="border-t border-border pt-3 sm:pt-4">
                 <div className="flex justify-between font-serif text-lg sm:text-xl font-semibold">
                   <span>Total</span>
-                  <span>${orderTotal.toFixed(2)}</span>
+                  <span>{formatINR(orderTotal)}</span>
                 </div>
               </div>
             </div>

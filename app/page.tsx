@@ -1,104 +1,60 @@
-import { Header } from "@/components/header"
-import { Button } from "@/components/ui/button"
+import Image from "next/image"
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { Header } from "@/components/header"
 import { ProductGrid } from "@/components/product-grid"
+import { Button } from "@/components/ui/button"
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
       <Header />
-
-      <section className="relative h-[60vh] sm:h-[70vh] flex items-center justify-center bg-black overflow-hidden">
-        {/* YouTube video background */}
-        <div className="absolute inset-0 w-full h-full">
-          <iframe
-            className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] -translate-x-1/2 -translate-y-1/2"
-            src="https://www.youtube.com/embed/u9FEg5qur14?autoplay=1&mute=1&loop=1&playlist=u9FEg5qur14&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
-            title="Background video"
-            allow="autoplay; encrypted-media"
-            style={{ pointerEvents: "none" }}
-          />
-          {/* Dark overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/40" />
-        </div>
-
-        <div className="relative z-10 text-center px-4 text-white">
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold mb-4 sm:mb-6 tracking-tight text-balance drop-shadow-lg">
-            Refined Simplicity
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 max-w-2xl mx-auto text-balance drop-shadow-md text-white/90">
-            Discover timeless pieces crafted for the modern wardrobe
-          </p>
-          <Button asChild size="lg" className="h-11 sm:h-12 px-6 sm:px-8 text-sm sm:text-base">
-            <Link href="/shop">Explore Collection</Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* Featured Products */}
-      <section className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-24">
-        <div className="flex items-center justify-between mb-8 sm:mb-12">
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold">New Arrivals</h2>
-          <Button variant="ghost" asChild className="text-sm sm:text-base">
-            <Link href="/shop">View All</Link>
-          </Button>
-        </div>
-        <ProductGrid />
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-border mt-16 sm:mt-24">
-        <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-            <div>
-              <h3 className="font-serif text-xl font-semibold mb-4">THUDARUM</h3>
-              <p className="text-sm text-muted-foreground">Contemporary fashion for the discerning individual.</p>
+      <main>
+        <section className="container mx-auto grid gap-8 px-4 py-8 sm:px-6 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-12 md:py-14">
+          <div className="flex flex-col items-start py-6 md:py-12">
+            <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">NOIR · Occasion dressing</p>
+            <h1 className="mt-5 max-w-xl font-serif text-5xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">Formal, with a point of view.</h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">Considered tailoring and eveningwear for women and men. Made for the moments that ask for more.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg"><Link href="/shop">Explore formalwear <ArrowRight className="ml-2 size-4" /></Link></Button>
+              <Button asChild variant="outline" size="lg"><Link href="/collections">View collections</Link></Button>
             </div>
-            <div>
-              <h4 className="font-medium mb-4">Shop</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <Link href="/shop">All Products</Link>
-                </li>
-                <li>
-                  <Link href="/collections">Collections</Link>
-                </li>
-                <li>
-                  <Link href="/new">New Arrivals</Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-medium mb-4">Support</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <Link href="/contact">Contact</Link>
-                </li>
-                <li>
-                  <Link href="/shipping">Shipping</Link>
-                </li>
-                <li>
-                  <Link href="/returns">Returns</Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-medium mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <Link href="/privacy">Privacy</Link>
-                </li>
-                <li>
-                  <Link href="/terms">Terms</Link>
-                </li>
-              </ul>
-            </div>
+            <p className="mt-6 text-sm text-muted-foreground">Complimentary delivery on orders over ₹20,000</p>
           </div>
-          <div className="border-t border-border mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-xs sm:text-sm text-muted-foreground">
-            <p>&copy; 2025 THUDARUM. All rights reserved.</p>
+          <Link href="/shop?gender=Women" className="group relative block min-h-[430px] overflow-hidden bg-secondary sm:min-h-[560px]" aria-label="Explore women's formalwear">
+            <Image src="/noir-womens-black-tuxedo.png" alt="Woman wearing a sculpted black designer tuxedo" fill priority className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 55vw" />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/65 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-background sm:p-8">
+              <div><p className="text-xs uppercase tracking-[0.22em]">The evening edit</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">Women’s formalwear</h2></div>
+              <ArrowRight className="mb-1 size-5 transition-transform group-hover:translate-x-1" />
+            </div>
+          </Link>
+        </section>
+
+        <section className="container mx-auto px-4 py-12 sm:px-6 md:py-20">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div><p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Tailored for every entrance</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">Shop the formal edit</h2></div>
+            <Link href="/shop" className="hidden items-center gap-2 text-sm underline underline-offset-4 sm:flex">All formalwear <ArrowRight className="size-4" /></Link>
           </div>
-        </div>
-      </footer>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Link href="/shop?gender=Women" className="group relative min-h-[320px] overflow-hidden bg-secondary sm:min-h-[420px]">
+              <Image src="/noir-womens-ivory-gown.png" alt="Woman in an ivory designer evening gown" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 50vw" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
+              <div className="absolute bottom-0 flex w-full items-end justify-between p-6 text-background sm:p-8"><div><p className="text-xs uppercase tracking-[0.2em]">Sculptural silhouettes</p><h3 className="mt-2 font-serif text-3xl">For her</h3></div><ArrowRight className="size-5 transition-transform group-hover:translate-x-1" /></div>
+            </Link>
+            <Link href="/shop?gender=Men" className="group relative min-h-[320px] overflow-hidden bg-secondary sm:min-h-[420px]">
+              <Image src="/thudarum-taupe-suit-hero.jpg" alt="Man wearing a tailored taupe formal suit" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 50vw" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
+              <div className="absolute bottom-0 flex w-full items-end justify-between p-6 text-background sm:p-8"><div><p className="text-xs uppercase tracking-[0.2em]">Modern occasion tailoring</p><h3 className="mt-2 font-serif text-3xl">For him</h3></div><ArrowRight className="size-5 transition-transform group-hover:translate-x-1" /></div>
+            </Link>
+          </div>
+        </section>
+
+        <section className="container mx-auto px-4 py-12 sm:px-6 md:py-20">
+          <div className="mb-8 flex items-end justify-between gap-4"><div><p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">The NOIR selection</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">Designed for the occasion</h2></div><Link href="/shop" className="text-sm underline underline-offset-4">Shop all</Link></div>
+          <ProductGrid limit={4} />
+        </section>
+      </main>
     </div>
   )
 }

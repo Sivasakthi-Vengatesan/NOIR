@@ -1,68 +1,24 @@
 import { ProductCard } from "./product-card"
+import { cms } from "@/lib/cms"
 
-const products = [
-  {
-    id: "1",
-    name: "Classic Taupe Double-Breasted Suit",
-    price: 1289,
-    image: "/thudarum-taupe-suit-hero.jpg",
-    category: "Suits",
-  },
-  {
-    id: "2",
-    name: "Heritage Green Check Blazer",
-    price: 895,
-    image: "/thudarum-green-check-blazer.jpg",
-    category: "Blazers",
-  },
-  {
-    id: "3",
-    name: "Luxe Burgundy Evening Suit",
-    price: 1545,
-    image: "/thudarum-burgundy-evening-suit.jpg",
-    category: "Suits",
-  },
-  {
-    id: "4",
-    name: "Sky Blue Textured Blazer",
-    price: 795,
-    image: "/thudarum-sky-blue-blazer.jpg",
-    category: "Blazers",
-  },
-  {
-    id: "5",
-    name: "Burgundy Blazer with Cream Trousers",
-    price: 985,
-    image: "/thudarum-burgundy-blazer-combo.jpg",
-    category: "Separates",
-  },
-  {
-    id: "6",
-    name: "Navy Velvet Double-Breasted Jacket",
-    price: 1195,
-    image: "/thudarum-navy-velvet-blazer.jpg",
-    category: "Blazers",
-  },
-  {
-    id: "7",
-    name: "Refined Gray Double-Breasted Suit",
-    price: 1345,
-    image: "/thudarum-gray-suit-refined.jpg",
-    category: "Suits",
-  },
-  {
-    id: "8",
-    name: "Modern Slate Blazer Set",
-    price: 1095,
-    image: "/thudarum-slate-blazer-set.jpg",
-    category: "Separates",
-  },
-]
+export async function ProductGrid({ gender, limit }: { gender?: string; limit?: number }) {
+  const entries = await cms.getEntries("products")
+  const products = entries
+    .filter((entry) => entry.data.status === "published")
+    .filter((entry) => !gender || entry.data.gender === gender)
+    .map((entry) => ({
+      id: entry.slug,
+      name: entry.title,
+      price: entry.data.price,
+      image: entry.data.image || entry.data.images[0],
+      category: entry.data.category,
+      gender: entry.data.gender,
+    }))
+  const displayedProducts = limit ? products.slice(0, limit) : products
 
-export function ProductGrid() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-      {products.map((product) => (
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4">
+      {displayedProducts.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
     </div>

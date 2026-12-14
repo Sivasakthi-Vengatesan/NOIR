@@ -9,7 +9,8 @@ import { Input } from "./ui/input"
 import { Label } from "./ui/label"
 import { useCart } from "./cart-provider"
 import { useToast } from "@/hooks/use-toast"
-import { CreditCard, Lock } from "lucide-react"
+import { Lock } from "lucide-react"
+import { formatINR } from "@/lib/currency"
 
 interface CheckoutFormProps {
   total: number
@@ -22,23 +23,16 @@ export function CheckoutForm({ total }: CheckoutFormProps) {
   const [isProcessing, setIsProcessing] = useState(false)
 
   const [formData, setFormData] = useState({
-    // Contact
     email: "",
-    // Shipping
     firstName: "",
     lastName: "",
     address: "",
     apartment: "",
     city: "",
-    country: "",
+    country: "India",
     state: "",
     zipCode: "",
     phone: "",
-    // Payment
-    cardNumber: "",
-    cardName: "",
-    expiryDate: "",
-    cvv: "",
   })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -49,10 +43,7 @@ export function CheckoutForm({ total }: CheckoutFormProps) {
     e.preventDefault()
     setIsProcessing(true)
 
-    // Simulate payment processing
-    await new Promise((resolve) => setTimeout(resolve, 2000))
-
-    // Save order to localStorage (in production, this would be an API call)
+    // Save the preview order locally; this form does not process payments.
     const order = {
       id: Math.random().toString(36).substr(2, 9),
       date: new Date().toISOString(),
@@ -66,8 +57,8 @@ export function CheckoutForm({ total }: CheckoutFormProps) {
 
     clearCart()
     toast({
-      title: "Order placed successfully!",
-      description: `Order #${order.id}`,
+      title: "Demo order saved",
+      description: `Preview only — no payment was processed. Order #${order.id}`,
     })
 
     router.push("/profile?tab=orders")
@@ -196,7 +187,7 @@ export function CheckoutForm({ total }: CheckoutFormProps) {
             </div>
             <div>
               <Label htmlFor="zipCode" className="text-sm">
-                ZIP / Postal Code
+                PIN / Postal Code
               </Label>
               <Input
                 id="zipCode"
@@ -226,76 +217,9 @@ export function CheckoutForm({ total }: CheckoutFormProps) {
         </div>
       </div>
 
-      {/* Payment Information */}
-      <div>
-        <h2 className="font-serif text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Payment Information</h2>
-        <div className="space-y-3 sm:space-y-4">
-          <div>
-            <Label htmlFor="cardNumber" className="text-sm">
-              Card Number
-            </Label>
-            <div className="relative mt-1.5">
-              <Input
-                id="cardNumber"
-                name="cardNumber"
-                required
-                value={formData.cardNumber}
-                onChange={handleChange}
-                placeholder="1234 5678 9012 3456"
-                maxLength={19}
-              />
-              <CreditCard className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            </div>
-          </div>
-
-          <div>
-            <Label htmlFor="cardName" className="text-sm">
-              Name on Card
-            </Label>
-            <Input
-              id="cardName"
-              name="cardName"
-              required
-              value={formData.cardName}
-              onChange={handleChange}
-              className="mt-1.5"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div>
-              <Label htmlFor="expiryDate" className="text-sm">
-                Expiry Date
-              </Label>
-              <Input
-                id="expiryDate"
-                name="expiryDate"
-                required
-                value={formData.expiryDate}
-                onChange={handleChange}
-                placeholder="MM/YY"
-                maxLength={5}
-                className="mt-1.5"
-              />
-            </div>
-            <div>
-              <Label htmlFor="cvv" className="text-sm">
-                CVV
-              </Label>
-              <Input
-                id="cvv"
-                name="cvv"
-                required
-                value={formData.cvv}
-                onChange={handleChange}
-                placeholder="123"
-                maxLength={4}
-                className="mt-1.5"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      <p role="note" className="border border-border p-4 text-sm text-muted-foreground">
+        Demo checkout only. Payment processing is not connected, and no payment details are collected.
+      </p>
 
       {/* Submit Button */}
       <div className="border-t border-border pt-4 sm:pt-6">
@@ -303,17 +227,17 @@ export function CheckoutForm({ total }: CheckoutFormProps) {
           {isProcessing ? (
             <span className="flex items-center gap-2">
               <span className="animate-spin">⏳</span>
-              Processing...
+              Saving demo order...
             </span>
           ) : (
             <span className="flex items-center gap-2">
               <Lock className="h-4 w-4 sm:h-5 sm:w-5" />
-              Complete Order - ${total.toFixed(2)}
+              Save demo order - {formatINR(total)}
             </span>
           )}
         </Button>
         <p className="text-xs text-center text-muted-foreground mt-3">
-          Your payment information is secure and encrypted
+          Preview orders are saved in this browser only; no payment is taken.
         </p>
       </div>
     </form>

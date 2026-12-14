@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "./ui/button"
+import { formatINR } from "@/lib/currency"
 import { Package, ChevronRight, Truck, CheckCircle, MapPin, Clock } from "lucide-react"
 
 interface Order {
@@ -35,7 +36,7 @@ export function OrderHistory() {
     if (saved) {
       const parsedOrders = JSON.parse(saved).map((order: Order) => ({
         ...order,
-        trackingNumber: order.trackingNumber || `TH${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
+        trackingNumber: order.trackingNumber || `NOIR${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
         trackingEvents: order.trackingEvents || generateMockTracking(order.status, order.date),
       }))
       setOrders(parsedOrders)
@@ -46,7 +47,7 @@ export function OrderHistory() {
     const events = [
       {
         status: "confirmed",
-        location: "Thudarum Headquarters",
+        location: "NOIR Atelier",
         date: orderDate,
         description: "Order confirmed and payment received",
       },
@@ -146,7 +147,7 @@ export function OrderHistory() {
                     <span className={`text-sm font-medium capitalize ${getStatusColor(order.status)}`}>
                       {order.status}
                     </span>
-                    <span className="font-medium">${order.total.toFixed(2)}</span>
+                    <span className="font-medium">{formatINR(order.total)}</span>
                   </div>
                 </div>
 

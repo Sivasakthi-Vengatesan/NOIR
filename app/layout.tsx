@@ -15,8 +15,8 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: "Thudarum - Modern Fashion",
-  description: "Minimalist contemporary fashion for the discerning individual",
+  title: "NOIR — Designer Formalwear for Women & Men",
+  description: "Designer formalwear, occasion tailoring, and eveningwear for women and men in India.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
       <body className={`${geist.variable} ${playfair.variable} font-sans antialiased`}>
         <CartProvider>
           <ShippingTicker />
