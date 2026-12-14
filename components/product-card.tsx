@@ -40,8 +40,8 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group relative">
       <div className="relative mb-4 aspect-[3/4] overflow-hidden bg-secondary">
-        <Link href={`/product/${product.id}`} aria-label={`View ${product.name}`}>
-          <Image src={product.image} alt={`${product.gender}'s ${product.name}`} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        <Link href={`/product/${product.id}`} aria-label={`View ${product.name}`} className="absolute inset-0 block">
+          <Image src={product.image} alt={product.name} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
           <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
         </Link>
         {showCartAnimation && <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-foreground p-2 text-background"><ShoppingBag className="size-4" /></div>}
